@@ -1,75 +1,62 @@
-# 🎓 AI Placement Management System
 
-An AI-based student placement management system built using Python, Streamlit, and Machine Learning. It helps students explore placement predictions, practice technical skills, prepare for interviews, and track their progress.
+# 🎓 AI Placement Predictor
 
-## 🚀 Features
+An AI-powered student placement preparation and prediction platform developed using Python, Machine Learning and Streamlit.
 
-- **Placement Prediction:** Predict placement outcomes using a trained Machine Learning model.
-- **Student Authentication:** Student registration and login system.
-- **Career Chatbot:** Rule-based chatbot that answers career and coding-related questions.
-- **Mock Interview:** Practice Java, Python, SQL, DSA, and HR interview questions.
-- **Skill Mock Tests:** Attempt subject-wise MCQ tests.
-- **My Progress:** View previous mock test and interview results.
+## 🚀 About the Project
 
-## 🛠️ Technologies Used
+AI Placement Predictor is designed to help students evaluate their placement readiness through academic information, coding profile analysis, communication assessment and mock interview practice.
 
-- Python
-- Streamlit
-- Pandas
-- Scikit-learn
-- Joblib
-- SQLite
-- Machine Learning
+The platform brings multiple placement preparation tools together in one application.
 
-## 📁 Project Structure
+## ✨ Key Features
 
-```text
-placement_project/
-│
-├── data/
-│   └── placement.csv
-│
-├── model/
-│   └── placement_model.pkl
-│
-├── app.py
-├── auth.py
-├── chatbot.py
-├── interview.py
-├── main.py
-├── mock_test.py
-├── train.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+- **Placement Prediction:** Predicts placement outcomes using a trained Machine Learning model.
+- **LeetCode Analyzer:** Analyzes a student's LeetCode profile and provides coding readiness insights.
+- **Communication Analyzer:** Evaluates communication through speaking, reading and image-description activities.
+- **Skill Mock Tests:** Practice Java, Python, SQL, DSA and Aptitude.
+- **AI Mock Interview:** Practice HR and Technical interview questions.
+- **Career Chatbot:** Get assistance with placement and career preparation.
+- **Student Dashboard:** Access important modules from one place.
+- **My Progress:** Review saved assessment and preparation history.
+- **Profile Management:** Maintain academic details, projects, internships and skills.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming |
+| Streamlit | User interface |
+| Scikit-learn | Machine Learning |
+| Pandas & NumPy | Data processing |
+| SQLite | Database management |
+| Joblib | Model persistence |
+| Git & GitHub | Version control |
 
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/NitishXCodes/The-AI-Placement-Management-System.git
+git clone YOUR_REPOSITORY_URL
 ```
 
 ### 2. Open the project folder
 
 ```bash
-cd The-AI-Placement-Management-System
+cd "placement project"
 ```
 
-### 3. Create a virtual environment (optional)
+### 3. Create a virtual environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate the environment (Windows)
 
-**Windows:**
-
-```bash
-venv\Scripts\activate
+```powershell
+.venv\Scripts\activate
 ```
 
 ### 5. Install dependencies
@@ -78,45 +65,42 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## ▶️ Run the Project
-
-Run the integrated application:
+### 6. Run the application
 
 ```bash
 streamlit run main.py
 ```
 
-To run the standalone placement predictor:
+## 🧠 Machine Learning Workflow
 
-```bash
-streamlit run app.py
-```
+1. Collect student academic and profile information.
+2. Analyze coding and communication readiness.
+3. Process the available features.
+4. Pass the required inputs to the trained placement model.
+5. Display the estimated placement outcome.
 
-## 🤖 Machine Learning Model
+**Note:** Predictions are estimates based on the model and its training data. They do not guarantee actual placement.
 
-The placement prediction model uses Logistic Regression with StandardScaler in a Scikit-learn Pipeline.
+## 🔮 Future Scope
 
-The model is trained using the student placement dataset available in `data/placement.csv`.
+- Explainable AI for prediction insights.
+- Personalized learning recommendations.
+- Larger and verified placement datasets.
+- Improved model evaluation and validation.
+- Secure cloud deployment.
+- Placement-cell and administrator dashboards.
 
-To retrain the model:
+## 👨‍💻 Project Team
 
-```bash
-python train.py
-```
+**Group 52 — GLA University, Mathura**
 
-**Note:** This project uses a small illustrative dataset of 12 records. Predictions are for educational demonstration only and should not be treated as reliable real-world placement predictions.
+- Nitish Chaudhary
+- Raunak Singh
+- Suraj Kumar Sharma
+- Priyanshu Saraswat
 
-## 👥 Team Members
+**Program:** B.Tech CSE (AI & ML)
 
-1. **Nitish Chaudhary** – Team Leader
-2. **Raunak Singh**
-3. **Suraj Kumar Sharma**
-4. **Priyanshu Saraswat**
+## 📌 Project Status
 
-## 🎯 Project Purpose
-
-The goal of this project is to provide students with a simple platform to explore placement predictions, improve technical skills, practice interviews, and monitor their preparation progress.
-
----
-
-**Developed as a college project.**
+Developed as an academic project and working prototype. Further model validation, security improvements and deployment enhancements are planned.

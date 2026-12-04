@@ -1,0 +1,41 @@
+{
+    "model_name": "Logistic Regression",
+    "features": [
+        "CGPA",
+        "Internships",
+        "Projects",
+        "Workshops/Certifications",
+        "AptitudeTestScore",
+        "SoftSkillsRating",
+        "ExtracurricularActivities",
+        "PlacementTraining",
+        "SSC_Marks",
+        "HSC_Marks"
+    ],
+    "target": "PlacementStatus",
+    "training_records": 5780,
+    "testing_records": 1445,
+    "macro_f1": 0.7896,
+    "model_comparison": [
+        {
+            "model": "Logistic Regression",
+            "accuracy": 0.7931,
+            "macro_f1": 0.7896
+        },
+        {
+            "model": "Random Forest",
+            "accuracy": 0.7827,
+            "macro_f1": 0.7768
+        },
+        {
+            "model": "Extra Trees",
+            "accuracy": 0.7875,
+            "macro_f1": 0.7795
+        },
+        {
+            "model": "Hist Gradient Boosting",
+            "accuracy": 0.7848,
+            "macro_f1": 0.7766
+        }
+    ]
+}

@@ -1,0 +1,169 @@
+category,prompt,question_id
+self_introduction,Introduce yourself.,Q000
+self_introduction,Describe your educational background.,Q001
+self_introduction,Explain your hobbies and interests.,Q002
+self_introduction,Discuss your future goals.,Q003
+self_introduction,Describe your family.,Q004
+self_introduction,Tell us about your hometown.,Q005
+self_introduction,What are your strengths and weaknesses?,Q006
+self_introduction,Describe your best friend.,Q007
+self_introduction,Talk about a book or movie you enjoyed.,Q008
+self_introduction,Describe a challenge you overcame.,Q009
+self_introduction,What does a typical day look like for you?,Q010
+self_introduction,Why did you choose your field of study?,Q011
+self_introduction,Describe a person who inspires you.,Q012
+self_introduction,Talk about a place you would like to visit.,Q013
+self_introduction,What motivates you to work hard?,Q014
+self_introduction,Describe your favourite season and why.,Q015
+self_introduction,Talk about a skill you want to learn.,Q016
+self_introduction,Describe your dream job.,Q017
+self_introduction,How do you handle stress?,Q018
+self_introduction,Describe a memorable trip.,Q019
+self_introduction,Speak for one minute about technology and its role in your life.,Q020
+self_introduction,Speak for one minute about education and its role in your life.,Q021
+self_introduction,Speak for one minute about health and its role in your life.,Q022
+self_introduction,Speak for one minute about environment and its role in your life.,Q023
+self_introduction,Speak for one minute about travel and its role in your life.,Q024
+self_introduction,Speak for one minute about sports and its role in your life.,Q025
+self_introduction,Speak for one minute about music and its role in your life.,Q026
+self_introduction,Speak for one minute about food and its role in your life.,Q027
+self_introduction,Speak for one minute about friendship and its role in your life.,Q028
+self_introduction,Speak for one minute about social media and its role in your life.,Q029
+self_introduction,Speak for one minute about teamwork and its role in your life.,Q030
+self_introduction,Speak for one minute about time management and its role in your life.,Q031
+self_introduction,Speak for one minute about leadership and its role in your life.,Q032
+self_introduction,Speak for one minute about money and its role in your life.,Q033
+self_introduction,Speak for one minute about city life and its role in your life.,Q034
+self_introduction,Speak for one minute about village life and its role in your life.,Q035
+self_introduction,Give your opinion on how technology will change in the next ten years.,Q036
+self_introduction,Give your opinion on how education will change in the next ten years.,Q037
+self_introduction,Give your opinion on how health will change in the next ten years.,Q038
+self_introduction,Give your opinion on how environment will change in the next ten years.,Q039
+self_introduction,Give your opinion on how travel will change in the next ten years.,Q040
+self_introduction,Give your opinion on how sports will change in the next ten years.,Q041
+self_introduction,Give your opinion on how music will change in the next ten years.,Q042
+self_introduction,Give your opinion on how food will change in the next ten years.,Q043
+self_introduction,Give your opinion on how friendship will change in the next ten years.,Q044
+self_introduction,Give your opinion on how social media will change in the next ten years.,Q045
+self_introduction,Give your opinion on how teamwork will change in the next ten years.,Q046
+self_introduction,Give your opinion on how time management will change in the next ten years.,Q047
+self_introduction,Give your opinion on how leadership will change in the next ten years.,Q048
+self_introduction,Give your opinion on how money will change in the next ten years.,Q049
+self_introduction,Give your opinion on how city life will change in the next ten years.,Q050
+self_introduction,Give your opinion on how village life will change in the next ten years.,Q051
+reading,The quick brown fox jumps over the lazy dog near the quiet river bank.,Q052
+reading,"Effective communication requires clarity, confidence and the ability to listen carefully.",Q053
+reading,"Technology has changed the way people work, learn and connect with each other around the world.",Q054
+reading,"She sells seashells by the seashore, and the shells she sells are surely seashells.",Q055
+reading,"A healthy routine includes regular exercise, balanced meals and enough sleep every night.",Q056
+reading,"Success rarely comes overnight; it grows from patience, practice and consistent effort.",Q057
+reading,The committee reviewed the proposal thoroughly before announcing its final decision on Thursday.,Q058
+reading,"Reading aloud helps improve pronunciation, rhythm and overall fluency in a second language.",Q059
+reading,Many people believe that technology plays an important role in shaping a successful and balanced life.,Q060
+reading,"In recent years, discussions about technology have become more common in schools, offices and communities.",Q061
+reading,A thoughtful approach to technology can help individuals make better decisions and communicate their ideas clearly.,Q062
+reading,Many people believe that education plays an important role in shaping a successful and balanced life.,Q063
+reading,"In recent years, discussions about education have become more common in schools, offices and communities.",Q064
+reading,A thoughtful approach to education can help individuals make better decisions and communicate their ideas clearly.,Q065
+reading,Many people believe that health plays an important role in shaping a successful and balanced life.,Q066
+reading,"In recent years, discussions about health have become more common in schools, offices and communities.",Q067
+reading,A thoughtful approach to health can help individuals make better decisions and communicate their ideas clearly.,Q068
+reading,Many people believe that environment plays an important role in shaping a successful and balanced life.,Q069
+reading,"In recent years, discussions about environment have become more common in schools, offices and communities.",Q070
+reading,A thoughtful approach to environment can help individuals make better decisions and communicate their ideas clearly.,Q071
+reading,Many people believe that travel plays an important role in shaping a successful and balanced life.,Q072
+reading,"In recent years, discussions about travel have become more common in schools, offices and communities.",Q073
+reading,A thoughtful approach to travel can help individuals make better decisions and communicate their ideas clearly.,Q074
+reading,Many people believe that sports plays an important role in shaping a successful and balanced life.,Q075
+reading,"In recent years, discussions about sports have become more common in schools, offices and communities.",Q076
+reading,A thoughtful approach to sports can help individuals make better decisions and communicate their ideas clearly.,Q077
+reading,Many people believe that music plays an important role in shaping a successful and balanced life.,Q078
+reading,"In recent years, discussions about music have become more common in schools, offices and communities.",Q079
+reading,A thoughtful approach to music can help individuals make better decisions and communicate their ideas clearly.,Q080
+reading,Many people believe that food plays an important role in shaping a successful and balanced life.,Q081
+reading,"In recent years, discussions about food have become more common in schools, offices and communities.",Q082
+reading,A thoughtful approach to food can help individuals make better decisions and communicate their ideas clearly.,Q083
+reading,Many people believe that friendship plays an important role in shaping a successful and balanced life.,Q084
+reading,"In recent years, discussions about friendship have become more common in schools, offices and communities.",Q085
+reading,A thoughtful approach to friendship can help individuals make better decisions and communicate their ideas clearly.,Q086
+reading,Many people believe that social media plays an important role in shaping a successful and balanced life.,Q087
+reading,"In recent years, discussions about social media have become more common in schools, offices and communities.",Q088
+reading,A thoughtful approach to social media can help individuals make better decisions and communicate their ideas clearly.,Q089
+reading,Many people believe that teamwork plays an important role in shaping a successful and balanced life.,Q090
+reading,"In recent years, discussions about teamwork have become more common in schools, offices and communities.",Q091
+reading,A thoughtful approach to teamwork can help individuals make better decisions and communicate their ideas clearly.,Q092
+reading,Many people believe that time management plays an important role in shaping a successful and balanced life.,Q093
+reading,"In recent years, discussions about time management have become more common in schools, offices and communities.",Q094
+reading,A thoughtful approach to time management can help individuals make better decisions and communicate their ideas clearly.,Q095
+reading,Many people believe that leadership plays an important role in shaping a successful and balanced life.,Q096
+reading,"In recent years, discussions about leadership have become more common in schools, offices and communities.",Q097
+reading,A thoughtful approach to leadership can help individuals make better decisions and communicate their ideas clearly.,Q098
+reading,Many people believe that money plays an important role in shaping a successful and balanced life.,Q099
+reading,"In recent years, discussions about money have become more common in schools, offices and communities.",Q100
+reading,A thoughtful approach to money can help individuals make better decisions and communicate their ideas clearly.,Q101
+reading,Many people believe that city life plays an important role in shaping a successful and balanced life.,Q102
+reading,"In recent years, discussions about city life have become more common in schools, offices and communities.",Q103
+reading,A thoughtful approach to city life can help individuals make better decisions and communicate their ideas clearly.,Q104
+reading,Many people believe that village life plays an important role in shaping a successful and balanced life.,Q105
+reading,"In recent years, discussions about village life have become more common in schools, offices and communities.",Q106
+reading,A thoughtful approach to village life can help individuals make better decisions and communicate their ideas clearly.,Q107
+image_description,Describe the image: street market,Q108
+image_description,Describe the image: street market,Q109
+image_description,Describe the image: street market,Q110
+image_description,Describe the image: street market,Q111
+image_description,Describe the image: street market,Q112
+image_description,Describe the image: classroom,Q113
+image_description,Describe the image: classroom,Q114
+image_description,Describe the image: classroom,Q115
+image_description,Describe the image: classroom,Q116
+image_description,Describe the image: classroom,Q117
+image_description,Describe the image: railway station,Q118
+image_description,Describe the image: railway station,Q119
+image_description,Describe the image: railway station,Q120
+image_description,Describe the image: railway station,Q121
+image_description,Describe the image: railway station,Q122
+image_description,Describe the image: family picnic,Q123
+image_description,Describe the image: family picnic,Q124
+image_description,Describe the image: family picnic,Q125
+image_description,Describe the image: family picnic,Q126
+image_description,Describe the image: family picnic,Q127
+image_description,Describe the image: construction site,Q128
+image_description,Describe the image: construction site,Q129
+image_description,Describe the image: construction site,Q130
+image_description,Describe the image: construction site,Q131
+image_description,Describe the image: construction site,Q132
+image_description,Describe the image: hospital ward,Q133
+image_description,Describe the image: hospital ward,Q134
+image_description,Describe the image: hospital ward,Q135
+image_description,Describe the image: hospital ward,Q136
+image_description,Describe the image: hospital ward,Q137
+image_description,Describe the image: cricket match,Q138
+image_description,Describe the image: cricket match,Q139
+image_description,Describe the image: cricket match,Q140
+image_description,Describe the image: cricket match,Q141
+image_description,Describe the image: cricket match,Q142
+image_description,Describe the image: farmers harvesting,Q143
+image_description,Describe the image: farmers harvesting,Q144
+image_description,Describe the image: farmers harvesting,Q145
+image_description,Describe the image: farmers harvesting,Q146
+image_description,Describe the image: farmers harvesting,Q147
+image_description,Describe the image: airport lounge,Q148
+image_description,Describe the image: airport lounge,Q149
+image_description,Describe the image: airport lounge,Q150
+image_description,Describe the image: airport lounge,Q151
+image_description,Describe the image: airport lounge,Q152
+image_description,Describe the image: birthday party,Q153
+image_description,Describe the image: birthday party,Q154
+image_description,Describe the image: birthday party,Q155
+image_description,Describe the image: birthday party,Q156
+image_description,Describe the image: birthday party,Q157
+image_description,Describe the image: office meeting,Q158
+image_description,Describe the image: office meeting,Q159
+image_description,Describe the image: office meeting,Q160
+image_description,Describe the image: office meeting,Q161
+image_description,Describe the image: office meeting,Q162
+image_description,Describe the image: beach cleanup,Q163
+image_description,Describe the image: beach cleanup,Q164
+image_description,Describe the image: beach cleanup,Q165
+image_description,Describe the image: beach cleanup,Q166
+image_description,Describe the image: beach cleanup,Q167

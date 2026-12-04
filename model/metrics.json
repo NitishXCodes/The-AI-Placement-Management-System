@@ -1,0 +1,41 @@
+{
+  "dataset_rows": 100000,
+  "train_rows": 80000,
+  "test_rows": 20000,
+  "features": [
+    "cgpa",
+    "internships_count",
+    "projects_count",
+    "certifications_count",
+    "coding_skill_score",
+    "aptitude_score",
+    "communication_skill_score",
+    "logical_reasoning_score",
+    "mock_interview_score",
+    "attendance_percentage",
+    "backlogs",
+    "extracurricular_score"
+  ],
+  "target": "placement_status",
+  "model": "HistGradientBoostingClassifier",
+  "accuracy": 0.567,
+  "precision": 0.5729316429224938,
+  "recall": 0.8049026808666911,
+  "f1_score": 0.6693899366267084,
+  "roc_auc": 0.5764039940754202,
+  "confusion_matrix": [
+    [
+      2573,
+      6535
+    ],
+    [
+      2125,
+      8767
+    ]
+  ],
+  "class_mapping": {
+    "Not Placed": 0,
+    "Placed": 1
+  },
+  "note": "Holdout results on supplied dataset; not a guarantee of real-world performance."
+}

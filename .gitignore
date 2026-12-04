@@ -1,5 +1,61 @@
+# Python environments
 venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python cache
 __pycache__/
-*.pyc
+**/__pycache__/
+*.py[cod]
+
+# Secrets
 .env
+.env.*
+.streamlit/secrets.toml
+**/.env
+
+# Local databases
 students.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+auth_backup.py
+main_backup_before_communication.py
+data/placement_backup.csv
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Old analyzer backups
+LeetCode-Profile-Analysis/app/app_backup.py
+LeetCode-Profile-Analysis/app/app_original.py
+
+# Personal test recordings
+communication/data/*.m4a
+communication/data/*.mp4
+
+# Datasets pending source/license verification
+data/placement_skills.csv
+LeetCode-Profile-Analysis/dataset/raw/leetcode_combined_dataset.csv
+LeetCode-Profile-Analysis/dataset/raw/
+
+# LeetCode analyzer backups
+LeetCode-Profile-Analysis/app/app_backup.py
+LeetCode-Profile-Analysis/app/app_original.py
+
+# Private student assessment data
+communication/data/synthetic_assessments.csv
+
+data/placement_large.csv
+
+# LeetCode datasets pending redistribution permission
+LeetCode-Profile-Analysis/dataset/processed/*.csv

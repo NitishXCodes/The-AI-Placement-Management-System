@@ -1,0 +1,90 @@
+{
+  "features": {
+    "speaking": [
+      "wpm",
+      "filler_rate",
+      "pause_ratio",
+      "long_pauses",
+      "pitch_std",
+      "pron_score",
+      "sp_ttr",
+      "sp_grammar_err_100w",
+      "sp_avg_sent_len"
+    ],
+    "reading": [
+      "word_accuracy",
+      "wer",
+      "missing_words",
+      "reading_wpm",
+      "rd_pause_ratio",
+      "rd_pron_score"
+    ],
+    "description": [
+      "desc_word_count",
+      "ds_ttr",
+      "ds_grammar_err_100w",
+      "ds_avg_sent_len",
+      "ds_avg_word_len",
+      "semantic_sim_ref",
+      "semantic_sim_blip",
+      "detail_count"
+    ]
+  },
+  "targets": {
+    "speaking": "speaking_score",
+    "reading": "reading_score",
+    "description": "description_score"
+  },
+  "weights": {
+    "speaking": 0.35,
+    "reading": 0.3,
+    "description": 0.35
+  },
+  "self_cols": [
+    "self_communication",
+    "self_english_speaking",
+    "self_vocabulary",
+    "self_confidence",
+    "self_thinking"
+  ],
+  "model_names": {
+    "speaking": "GradientBoosting",
+    "reading": "GradientBoosting",
+    "description": "GradientBoosting"
+  },
+  "test_metrics": [
+    {
+      "task": "speaking",
+      "model": "GradientBoosting",
+      "MAE": 5.597,
+      "RMSE": 7.126,
+      "R2": 0.881,
+      "within_5pts": 52.833
+    },
+    {
+      "task": "reading",
+      "model": "GradientBoosting",
+      "MAE": 6.521,
+      "RMSE": 8.483,
+      "R2": 0.823,
+      "within_5pts": 49.167
+    },
+    {
+      "task": "description",
+      "model": "GradientBoosting",
+      "MAE": 6.138,
+      "RMSE": 7.627,
+      "R2": 0.858,
+      "within_5pts": 46.167
+    },
+    {
+      "task": "overall (weighted blend)",
+      "model": "-",
+      "MAE": 3.86,
+      "RMSE": 4.748,
+      "R2": 0.913,
+      "within_5pts": 69.0
+    }
+  ],
+  "trained_on": "synthetic"
+}

@@ -5,22 +5,27 @@ import secrets
 import json
 
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 
-# ---------------- DATABASE CONFIGURATION ----------------
+# ==========================================
+# DATABASE CONFIGURATION
+# ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "students.db"
 
 
 def get_connection():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=30)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
-# ---------------- PASSWORD SECURITY ----------------
+# ==========================================
+# PASSWORD HASHING
+# ==========================================
 
 def hash_password(password, salt=None):
     if salt is None:
@@ -36,13 +41,14 @@ def hash_password(password, salt=None):
     return password_hash, salt
 
 
-# ---------------- DATABASE INITIALIZATION ----------------
+# ==========================================
+# DATABASE INITIALIZATION
+# ==========================================
 
 def init_db():
     conn = get_connection()
     cursor = conn.cursor()
 
-    # Students table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -54,7 +60,6 @@ def init_db():
         )
     """)
 
-    # Skill mock test results
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS mock_results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -64,53 +69,77 @@ def init_db():
             total_questions INTEGER NOT NULL,
             percentage REAL NOT NULL,
             taken_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (student_id) REFERENCES students(id)
+            FOREIGN KEY(student_id) REFERENCES students(id)
         )
     """)
 
-    # Mock interview results
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS interview_results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             student_id INTEGER NOT NULL,
             subject TEXT NOT NULL,
-            score REAL,
-            total_questions INTEGER,
-            percentage REAL,
-            details TEXT,
+            score REAL NOT NULL,
+            total_questions INTEGER NOT NULL,
+            percentage REAL NOT NULL,
+            details TEXT NOT NULL,
             taken_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (student_id) REFERENCES students(id)
+            FOREIGN KEY(student_id) REFERENCES students(id)
         )
+    """)
+
+    # Communication test sessions
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS communication_sessions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            token_hash TEXT UNIQUE NOT NULL,
+            student_id INTEGER NOT NULL,
+            created_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            completed_at TEXT,
+            FOREIGN KEY(student_id) REFERENCES students(id)
+        )
+    """)
+
+    # Communication test reports
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS communication_results (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            session_id INTEGER UNIQUE NOT NULL,
+            speaking_score REAL NOT NULL,
+            reading_score REAL NOT NULL,
+            description_score REAL NOT NULL,
+            overall_score REAL NOT NULL,
+            report_json TEXT NOT NULL,
+            taken_at TEXT NOT NULL,
+            FOREIGN KEY(student_id) REFERENCES students(id),
+            FOREIGN KEY(session_id) REFERENCES communication_sessions(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS idx_communication_student
+        ON communication_results(student_id)
     """)
 
     conn.commit()
     conn.close()
 
 
-# ---------------- USER REGISTRATION ----------------
+# ==========================================
+# USER REGISTRATION
+# ==========================================
 
 def register_user(name, email, password):
-
-    name = name.strip()
-    email = email.strip().lower()
-
-    if not name or not email or not password:
-        return False, "All fields are required."
-
-    if len(password) < 6:
-        return False, "Password must contain at least 6 characters."
-
     conn = get_connection()
     cursor = conn.cursor()
 
     try:
-        cursor.execute(
-            "SELECT id FROM students WHERE email = ?",
-            (email,)
-        )
+        name = name.strip()
+        email = email.strip().lower()
 
-        if cursor.fetchone():
-            return False, "An account with this email already exists."
+        if not name or not email or not password:
+            return False, "All fields are required."
 
         password_hash, salt = hash_password(password)
 
@@ -118,79 +147,77 @@ def register_user(name, email, password):
             INSERT INTO students
             (name, email, password_hash, salt)
             VALUES (?, ?, ?, ?)
-        """, (
-            name,
-            email,
-            password_hash,
-            salt
-        ))
+        """, (name, email, password_hash, salt))
 
         conn.commit()
 
-        return True, "Account created successfully!"
+        return True, "Registration successful!"
 
-    except sqlite3.Error as error:
-        return False, f"Registration failed: {error}"
+    except sqlite3.IntegrityError:
+        return False, "Email already registered."
+
+    except Exception as e:
+        return False, str(e)
 
     finally:
         conn.close()
 
 
-# ---------------- USER LOGIN ----------------
+# ==========================================
+# USER LOGIN
+# ==========================================
 
 def login_user(email, password):
-
-    email = email.strip().lower()
-
     conn = get_connection()
     cursor = conn.cursor()
 
-    try:
-        cursor.execute("""
-            SELECT *
-            FROM students
-            WHERE email = ?
-        """, (email,))
+    email = email.strip().lower()
 
-        user = cursor.fetchone()
+    cursor.execute("""
+        SELECT * FROM students
+        WHERE email = ?
+    """, (email,))
 
-        if user is None:
-            return None
+    user = cursor.fetchone()
+    conn.close()
 
-        stored_hash = user["password_hash"]
-        salt = user["salt"]
+    if user is None:
+        return None
 
-        entered_hash, _ = hash_password(password, salt)
+    password_hash, _ = hash_password(
+        password,
+        user["salt"]
+    )
 
-        if not secrets.compare_digest(stored_hash, entered_hash):
-            return None
-
+    if secrets.compare_digest(
+        password_hash,
+        user["password_hash"]
+    ):
         return {
             "id": user["id"],
             "name": user["name"],
             "email": user["email"]
         }
 
-    finally:
-        conn.close()
+    return None
 
 
-# ---------------- SAVE MOCK TEST RESULT ----------------
+# ==========================================
+# SAVE MOCK TEST RESULT
+# ==========================================
 
 def save_mock_result(student_id, subject, correct, total):
-
     if total <= 0:
         return False
 
-    percentage = round((correct / total) * 100, 2)
+    percentage = (correct / total) * 100
 
     conn = get_connection()
     cursor = conn.cursor()
 
     try:
         cursor.execute("""
-            INSERT INTO mock_results
-            (
+            INSERT INTO mock_results (
                 student_id,
                 subject,
                 correct_answers,
@@ -209,61 +236,63 @@ def save_mock_result(student_id, subject, correct, total):
         conn.commit()
         return True
 
-    except sqlite3.Error:
-        return False
+    except Exception:
+        conn.rollback()
+        raise
 
     finally:
         conn.close()
 
 
-# ---------------- GET MOCK TEST HISTORY ----------------
+# ==========================================
+# GET MOCK TEST HISTORY
+# ==========================================
 
 def get_mock_results(student_id):
-
     conn = get_connection()
     cursor = conn.cursor()
 
-    try:
-        cursor.execute("""
-            SELECT *
-            FROM mock_results
-            WHERE student_id = ?
-            ORDER BY taken_at DESC, id DESC
-        """, (student_id,))
+    cursor.execute("""
+        SELECT *
+        FROM mock_results
+        WHERE student_id = ?
+        ORDER BY taken_at DESC
+    """, (student_id,))
 
-        rows = cursor.fetchall()
+    results = [dict(row) for row in cursor.fetchall()]
 
-        return [dict(row) for row in rows]
-
-    finally:
-        conn.close()
+    conn.close()
+    return results
 
 
-# ---------------- SAVE MOCK INTERVIEW RESULT ----------------
+# ==========================================
+# SAVE MOCK INTERVIEW RESULT
+# ==========================================
 
 def save_interview_result(student_id, subject, results):
-
-    if not results:
-        return False
-
     conn = get_connection()
     cursor = conn.cursor()
 
     try:
-        total_questions = len(results)
+        if isinstance(results, dict):
+            score = float(results.get("score", 0))
+            total_questions = int(results.get("total_questions", 0))
+            percentage = float(
+                results.get(
+                    "percentage",
+                    (score / total_questions * 100)
+                    if total_questions else 0
+                )
+            )
+        else:
+            score = float(results.get("score", 0))
+            total_questions = int(results.get("total_questions", 0))
+            percentage = float(results.get("percentage", 0))
 
-        average_score = round(
-            sum(float(item.get("score", 0)) for item in results)
-            / total_questions,
-            2
-        )
-
-        # Save complete question-wise evaluation as JSON
-        details = json.dumps(results, ensure_ascii=False)
+        details = json.dumps(results)
 
         cursor.execute("""
-            INSERT INTO interview_results
-            (
+            INSERT INTO interview_results (
                 student_id,
                 subject,
                 score,
@@ -275,62 +304,314 @@ def save_interview_result(student_id, subject, results):
         """, (
             student_id,
             subject,
-            average_score,
+            score,
             total_questions,
-            average_score,
+            percentage,
             details
         ))
 
         conn.commit()
         return True
 
-    except (sqlite3.Error, TypeError, ValueError):
+    except Exception:
         conn.rollback()
-        return False
+        raise
 
     finally:
         conn.close()
 
 
-# ---------------- GET MOCK INTERVIEW HISTORY ----------------
+# ==========================================
+# GET MOCK INTERVIEW HISTORY
+# ==========================================
 
 def get_interview_results(student_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM interview_results
+        WHERE student_id = ?
+        ORDER BY taken_at DESC
+    """, (student_id,))
+
+    results = [dict(row) for row in cursor.fetchall()]
+
+    conn.close()
+    return results
+
+
+# ==========================================
+# COMMUNICATION ANALYSER
+# SECURE SESSION MANAGEMENT
+# ==========================================
+
+def create_communication_session(student_id, ttl_minutes=60):
+    token = secrets.token_urlsafe(32)
+
+    token_hash = hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+    now = datetime.now(timezone.utc)
+    expires = now + timedelta(minutes=ttl_minutes)
 
     conn = get_connection()
     cursor = conn.cursor()
 
     try:
         cursor.execute("""
-            SELECT *
-            FROM interview_results
-            WHERE student_id = ?
-            ORDER BY taken_at DESC, id DESC
-        """, (student_id,))
+            INSERT INTO communication_sessions (
+                token_hash,
+                student_id,
+                created_at,
+                expires_at
+            )
+            VALUES (?, ?, ?, ?)
+        """, (
+            token_hash,
+            student_id,
+            now.isoformat(),
+            expires.isoformat()
+        ))
 
-        rows = cursor.fetchall()
-
-        interview_history = []
-
-        for row in rows:
-
-            item = dict(row)
-
-            try:
-                item["details"] = json.loads(
-                    item["details"] or "[]"
-                )
-
-            except (json.JSONDecodeError, TypeError):
-                item["details"] = []
-
-            interview_history.append(item)
-
-        return interview_history
+        conn.commit()
+        return token
 
     finally:
         conn.close()
 
 
-# ---------------- INITIALIZE DATABASE ----------------
+# ==========================================
+# VALIDATE COMMUNICATION SESSION
+# ==========================================
+
+def get_communication_session(token):
+    if not token:
+        return None
+
+    token_hash = hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT id, student_id, expires_at, completed_at
+        FROM communication_sessions
+        WHERE token_hash = ?
+    """, (token_hash,))
+
+    session = cursor.fetchone()
+    conn.close()
+
+    if session is None:
+        return None
+
+    if session["completed_at"] is not None:
+        return None
+
+    expires = datetime.fromisoformat(
+        session["expires_at"]
+    )
+
+    if datetime.now(timezone.utc) > expires:
+        return None
+
+    return {
+        "session_id": session["id"],
+        "student_id": session["student_id"]
+    }
+
+
+# ==========================================
+# SAVE COMMUNICATION REPORT
+# ==========================================
+
+def save_communication_result(token, report):
+    if not isinstance(report, dict):
+        return False
+
+    session = get_communication_session(token)
+
+    if session is None:
+        return False
+
+    try:
+        speaking = float(report["speaking_score"])
+        reading = float(report["reading_score"])
+        description = float(report["description_score"])
+        overall = float(report["overall_score"])
+
+        scores = [
+            speaking,
+            reading,
+            description,
+            overall
+        ]
+
+        if any(
+            not 0 <= score <= 100
+            for score in scores
+        ):
+            return False
+
+    except (KeyError, TypeError, ValueError):
+        return False
+
+    token_hash = hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("BEGIN IMMEDIATE")
+
+        cursor.execute("""
+            SELECT id
+            FROM communication_sessions
+            WHERE token_hash = ?
+              AND student_id = ?
+              AND completed_at IS NULL
+              AND expires_at > ?
+        """, (
+            token_hash,
+            session["student_id"],
+            datetime.now(timezone.utc).isoformat()
+        ))
+
+        valid_session = cursor.fetchone()
+
+        if valid_session is None:
+            conn.rollback()
+            return False
+
+        cursor.execute("""
+            INSERT INTO communication_results (
+                student_id,
+                session_id,
+                speaking_score,
+                reading_score,
+                description_score,
+                overall_score,
+                report_json,
+                taken_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            session["student_id"],
+            session["session_id"],
+            speaking,
+            reading,
+            description,
+            overall,
+            json.dumps(report),
+            datetime.now(timezone.utc).isoformat()
+        ))
+
+        cursor.execute("""
+            UPDATE communication_sessions
+            SET completed_at = ?
+            WHERE id = ?
+        """, (
+            datetime.now(timezone.utc).isoformat(),
+            session["session_id"]
+        ))
+
+        conn.commit()
+        return True
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
+
+
+# ==========================================
+# GET COMMUNICATION TEST HISTORY
+# ==========================================
+
+def get_communication_results(student_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM communication_results
+        WHERE student_id = ?
+        ORDER BY taken_at DESC
+    """, (student_id,))
+
+    rows = cursor.fetchall()
+    conn.close()
+
+    results = []
+
+    for row in rows:
+        item = dict(row)
+        item["report"] = json.loads(item["report_json"])
+        results.append(item)
+
+    return results
+
+
+# ==========================================
+# GET LATEST COMMUNICATION REPORT
+# ==========================================
+
+def get_latest_communication_result(student_id):
+    results = get_communication_results(student_id)
+
+    if results:
+        return results[0]
+
+    return None
+
+def get_communication_result_by_token(token):
+    if not token:
+        return None
+
+    token_hash = hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT cr.*
+            FROM communication_results cr
+            JOIN communication_sessions cs
+                ON cr.session_id = cs.id
+            WHERE cs.token_hash = ?
+              AND cs.completed_at IS NOT NULL
+            LIMIT 1
+        """, (token_hash,))
+
+        row = cursor.fetchone()
+
+        if row is None:
+            return None
+
+        result = dict(row)
+        result["report"] = json.loads(result["report_json"])
+
+        return result
+
+    finally:
+        conn.close()
+
+
+# ==========================================
+# INITIALIZE DATABASE
+# ==========================================
 
 init_db()
